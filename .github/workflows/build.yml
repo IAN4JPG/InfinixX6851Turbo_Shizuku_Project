@@ -1,0 +1,29 @@
+name: Build X6851 Turbo APK
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Extract and Build APK
+        run: |
+          unzip -o InfinixX6851Turbo_Shizuku_Project.zip
+          cd InfinixX6851Turbo
+          gradle assembleDebug --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: X6851Turbo-Debug-APK
+          path: InfinixX6851Turbo/app/build/outputs/apk/debug/*.apk
+          
